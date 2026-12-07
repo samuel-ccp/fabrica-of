@@ -1,24 +1,6 @@
 {
  "ofs": [
   {
-   "of": "873",
-   "obra": "ZITRO - WELLBEE",
-   "carpeta": "of873",
-   "areas": 1,
-   "modulos": 26,
-   "alertas": 1,
-   "no_fabricar": [
-    "65",
-    "70",
-    "81",
-    "91",
-    "121"
-   ],
-   "version": 1,
-   "fecha": "07/12/26 01:03 p.m.",
-   "ts": 1796663036700
-  },
-  {
    "of": "867",
    "obra": "BAYAMON - EXHIBIDOR",
    "carpeta": "of867",
@@ -43,6 +25,20 @@
    "ts": 1796663618288
   },
   {
+   "of": "873",
+   "obra": "ZITRO - WELLBEE",
+   "carpeta": "of873",
+   "areas": 1,
+   "modulos": 26,
+   "alertas": 1,
+   "no_fabricar": [
+    "65, 70, 81, 91, 121"
+   ],
+   "version": 1,
+   "fecha": "07/12/26 01:03 p.m.",
+   "ts": 1796663036700
+  },
+  {
    "of": "869",
    "obra": "STUDIO 323 - CASABEGONIA",
    "carpeta": "of869",
@@ -50,14 +46,8 @@
    "modulos": 112,
    "alertas": 2,
    "no_fabricar": [
-    "12",
-    "13",
-    "25",
-    "26",
-    "36",
-    "37",
-    "38",
-    "39"
+    "BIBLIOTECA: 25, 26, 36, 37, 38, 39",
+    "POWDER ROOM: 12, 13"
    ],
    "version": 1,
    "fecha": "07/12/26 01:37 p.m.",

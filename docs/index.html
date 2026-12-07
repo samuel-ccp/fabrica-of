@@ -57,7 +57,7 @@ function render(){
     <span class="num">OF${esc(o.of)}</span>${o.alertas?`<span class="al" title="Puntos de acción">${o.alertas}</span>`:''}${reciente(o)?'<span class="new">Nueva / actualizada</span>':''}
     <div class="obra">${esc(o.obra)}</div>
     <div class="det">${o.areas} ${o.areas===1?'área':'áreas'} · ${o.modulos} módulos</div>
-    <div class="upd">Actualizada <b>${esc(o.fecha)}</b> · versión ${esc(o.version)}</div>${o.no_fabricar&&o.no_fabricar.length?`<div class="stop">⚠ Diseño debe corregir · no fabricar: ${o.no_fabricar.map(esc).join(', ')}</div>`:''}</a>`).join('')
+    <div class="upd">Actualizada <b>${esc(o.fecha)}</b> · versión ${esc(o.version)}</div>${o.no_fabricar&&o.no_fabricar.length?`<div class="stop">⚠ Diseño debe corregir · no fabricar: ${o.no_fabricar.map(esc).join(' · ')}</div>`:''}</a>`).join('')
    ||'<p class="empty">No hay órdenes que coincidan con la búsqueda.</p>';
 }
 fetch('ofs.json?v='+Date.now(),{cache:'no-cache'}).then(r=>r.json()).then(j=>{
