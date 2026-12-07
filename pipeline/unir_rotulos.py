@@ -48,4 +48,24 @@ json.dump(out,open('tags.json','w'))
 if os.path.exists('correcciones.json'):
     for k,lst in json.load(open('correcciones.json')).items():
         for t in lst: out.setdefault(k,[]).append({'no':t['no'],'x':t['x'],'y':t['y'],'w':t['w'],'h':t['h'],'conf':300})
+
+# Paso E — descartar rótulos falsos (CCP, dic-2026). Caso real OF873: entre dos rótulos pegados, p. ej. "[119] ▮ [125]",
+# el método B tomó el "]" de uno y el "[" del otro como un par y leyó el trazo negro del medio como "1".
+# Regla: un rótulo que NO existe en el listado y que se monta sobre otro rótulo que SÍ existe, en la misma línea,
+# es una lectura falsa. Los rótulos reales de Teowin nunca se montan uno sobre otro. Las correcciones a mano (conf 300) no se tocan.
+def _monta(a,b):
+    sx=min(a['x']+a['w'],b['x']+b['w'])-max(a['x'],b['x'])
+    sy=min(a['y']+a['h'],b['y']+b['h'])-max(a['y'],b['y'])
+    return sx>4 and sy>a['h']*0.5
+descartados=[]
+for k,lst in out.items():
+    validos=nums.get(k[:8],set())
+    buenos=[t for t in lst if t['no'] in validos]
+    nuevo=[]
+    for t in lst:
+        if t['no'] not in validos and t.get('conf',0)<300 and any(_monta(t,b) for b in buenos):
+            descartados.append((k,t['no'],t['x'],t['y']));continue
+        nuevo.append(t)
+    out[k]=nuevo
+for x in descartados: print('descartado (lectura falsa encimada):',*x)
 json.dump(out,open('tags.json','w'))

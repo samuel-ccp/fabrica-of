@@ -32,6 +32,8 @@ a.of:hover,a.of:focus-visible{border-color:var(--ink)}
 .al{display:inline-block;margin-left:6px;background:var(--red);color:#fff;border-radius:10px;font-size:12px;font-weight:700;padding:0 8px;line-height:20px}
 .new{display:inline-block;margin-left:6px;border:1px solid var(--ink);border-radius:10px;font-size:12px;font-weight:700;padding:0 8px;line-height:18px}
 .empty{color:var(--mute)}
+.stop{margin-top:10px;background:var(--red);color:#fff;font-weight:700;font-size:14px;border-radius:6px;padding:6px 10px}
+a.of.bad{border-color:var(--red)}
 </style>
 </head>
 <body>
@@ -51,11 +53,11 @@ const reciente=o=>o.ts&&(Date.now()-o.ts)<48*3600*1000;
 function render(){
   const q=$q.value.trim().toLowerCase();
   const L=OFS.filter(o=>!q||(`of${o.of} ${o.of} ${o.obra}`).toLowerCase().includes(q));
-  $l.innerHTML=L.map(o=>`<a class="of" href="${esc(o.carpeta)}/">
+  $l.innerHTML=L.map(o=>`<a class="of${o.no_fabricar&&o.no_fabricar.length?' bad':''}" href="${esc(o.carpeta)}/">
     <span class="num">OF${esc(o.of)}</span>${o.alertas?`<span class="al" title="Puntos de acción">${o.alertas}</span>`:''}${reciente(o)?'<span class="new">Nueva / actualizada</span>':''}
     <div class="obra">${esc(o.obra)}</div>
     <div class="det">${o.areas} ${o.areas===1?'área':'áreas'} · ${o.modulos} módulos</div>
-    <div class="upd">Actualizada <b>${esc(o.fecha)}</b> · versión ${esc(o.version)}</div></a>`).join('')
+    <div class="upd">Actualizada <b>${esc(o.fecha)}</b> · versión ${esc(o.version)}</div>${o.no_fabricar&&o.no_fabricar.length?`<div class="stop">⚠ Diseño debe corregir · no fabricar: ${o.no_fabricar.map(esc).join(', ')}</div>`:''}</a>`).join('')
    ||'<p class="empty">No hay órdenes que coincidan con la búsqueda.</p>';
 }
 fetch('ofs.json?v='+Date.now(),{cache:'no-cache'}).then(r=>r.json()).then(j=>{

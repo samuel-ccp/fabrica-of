@@ -218,7 +218,7 @@ for a in AREAS.values():
     nums = {m['no'] for m in ms}
     falt = sorted({t['no'] for p in a['planos'] for t in p['tags'] if not t['ok']}, key=int)
     if falt:
-        alerts.append(('A', pres, ' · '.join(falt), 'Tienen número en los planos pero no aparecen en los listados de esta área. Confirmar si son piezas repetidas agrupadas bajo otro número o si faltan.'))
+        alerts.append(('A', pres, ' · '.join(falt), 'NO FABRICAR hasta que diseño confirme: tienen número en los planos pero no aparecen en los listados de esta área (no tienen despiece ni herrajes). Puede ser una pieza repetida agrupada bajo otro número o puede faltar en los listados.'))
     sin_plano = [m['no'] for m in ms if not m['ubic'] and not m['cod1'].startswith('ZOC')]
     if sin_plano:
         alerts.append(('I', pres, ' · '.join(sorted(set(sin_plano), key=int)), 'La lectura automática de los planos no encontró estos números. Pueden estar en el plano con un rótulo poco legible, o el plano no los numera; búscalos en el listado de módulos del área.'))

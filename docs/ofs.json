@@ -29,10 +29,17 @@
    "areas": 1,
    "modulos": 26,
    "alertas": 1,
+   "no_fabricar": [
+    "65",
+    "70",
+    "81",
+    "91",
+    "121"
+   ],
    "version": 1,
    "fecha": "07/12/26 01:03 p.m.",
    "ts": 1796663036700
   }
  ],
- "actualizado": "07/12/26 01:14 p.m."
+ "actualizado": "07/12/26 01:16 p.m."
 }

@@ -59,6 +59,7 @@ fila = {
     'areas': len(d['areas']),
     'modulos': len(d['modulos']),
     'alertas': sum(1 for a in d.get('alertas', []) if a.get('nivel') in ('A', 'B')),
+    'no_fabricar': sorted({n for al in d.get('alertas', []) if al.get('nivel') == 'A' for n in __import__('re').findall(r'\d+', al.get('modulo', ''))}, key=int),
     'version': d['version']['n'],
     'fecha': d['version']['fecha'],
     'ts': int(ahora.timestamp() * 1000) if cambio else (previa or {}).get('ts', int(ahora.timestamp() * 1000)),
@@ -66,4 +67,9 @@ fila = {
 lista['ofs'] = [o for o in lista['ofs'] if o['of'] != of] + [fila]
 lista['actualizado'] = pr.strftime('%d/%m/%y %I:%M %p').replace('AM', 'a.m.').replace('PM', 'p.m.')
 json.dump(lista, open(lista_p, 'w'), ensure_ascii=False, indent=1)
+if fila['no_fabricar']:
+    # Aviso para la automatización (n8n / GitHub): diseño tiene que corregir antes de fabricar.
+    json.dump({'of': of, 'obra': cfg['obra'], 'no_fabricar': fila['no_fabricar'], 'version': fila['version'], 'enlace': carpeta + '/'},
+              open(os.path.join(W, 'aviso_diseno.json'), 'w'), ensure_ascii=False, indent=1)
+    print('AVISO A DISEÑO: OF%s tiene muebles en el plano que no están en los listados: %s' % (of, ', '.join(fila['no_fabricar'])))
 print('publicada OF%s en %s/ (versión %s) · %d OF en la página principal' % (of, destino, fila['version'], len(lista['ofs'])))
