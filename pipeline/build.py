@@ -48,6 +48,8 @@ for f in plans:
     a = AREAS.setdefault(m.group(1), {'pres': m.group(1), 'nombre': m.group(2), 'planos': []})
     kind = m.group(3)
     a['planos'].append({'file': f, 'kind': kind})
+for _p, _n in CFG.get('areas_sin_plano', {}).items():   # OF sin planos: el área existe igual (Módulos, Revisar, Materiales)
+    AREAS.setdefault(_p, {'pres': _p, 'nombre': _n, 'planos': []})
 _pres = sorted(AREAS)
 RANGO_PRES = ('presupuesto ' + _pres[0]) if len(_pres) == 1 else ('presupuestos %s a %s' % (_pres[0], _pres[-1])) if _pres else 'sin presupuesto'
 def _paginas(pdf):

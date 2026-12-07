@@ -17,12 +17,20 @@ for f in os.listdir('planos'):
 d=json.load(open('data.json'))
 refs=sorted({g['ref'] for g in d['g'] if g.get('ref')})
 norm=lambda s:re.sub(r'[^A-Z0-9]','',s.upper().replace('Ñ','N'))
-refmap={};dudosos=[]
+refmap={};dudosos=[];sin_plano={}
+# OF sin planos (p. ej. repisas o exhibidores): si el despiece trae un solo presupuesto, todas las
+# referencias del ensamble van a ese presupuesto y el área toma el nombre de la referencia.
+pres_b=sorted({m['pres'] for m in d['b'] if m.get('pres')})
+if not areas and len(pres_b)==1:
+    for r in refs: refmap[r]=pres_b[0]
+    sin_plano[pres_b[0]]=refs[0] if refs else 'Presupuesto '+pres_b[0]
+    refs=[]
 for r in refs:
     sc=sorted(((difflib.SequenceMatcher(None,norm(r),norm(n)).ratio(),p) for p,n in areas.items()),reverse=True)
     if sc and sc[0][0]>=0.6 and (len(sc)==1 or sc[0][0]-sc[1][0]>=0.1): refmap[r]=sc[0][1]
     else: dudosos.append((r,[(areas[p],round(s,2)) for s,p in sc[:3]]))
 cfg={'of':of,'obra':obra,'fecha_listados':datetime.date.today().strftime('%d/%m/%y'),'refmap':refmap}
+if sin_plano: cfg['areas_sin_plano']=sin_plano
 if os.path.exists('config.json'): print('config.json ya existe; no se toca');sys.exit(0)
 json.dump(cfg,open('config.json','w'),ensure_ascii=False,indent=1)
 print(json.dumps(cfg,ensure_ascii=False,indent=1))

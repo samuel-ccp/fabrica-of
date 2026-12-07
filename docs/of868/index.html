@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OF868 Repisas Closet Casa Begonia · Fábrica</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#111111">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: taller, directo, sin adornos — una hoja de obra que se toca.
+   IDEA: el juego de planos de fábrica; el plano es el índice y cada mueble es una puerta a su ficha.
+   PICTURE: la planta/elevación real a todo ancho con zonas tocables en amarillo de seguridad.
+   COLOUR+TYPE: blanco, negro, planos de concreto #d8d8d4, amarillo #ffe600 solo en lo tocable; Hanken Grotesk.
+   LAYOUT: barra de pestañas arriba, plano grande, fichas en una columna con tablas que se desplazan. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#111111,#ededea);--mute:light-dark(#5f5f5b,#a3a39e);--con:light-dark(#d8d8d4,#2b2b29);--con2:light-dark(#efefec,#232321);--line:light-dark(#c4c4bf,#3d3d3a);--y:#ffe600;--red:light-dark(#b42318,#ff8a80);--amb:light-dark(#9a5b00,#ffc46b);--grn:light-dark(#1f7a3a,#7dd99a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.1;text-wrap:balance}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:14px max(4vw,14px) 0;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:20}
+.top{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
+.top h1{font-size:22px;font-weight:700}
+.meta{color:var(--mute);font-size:13px}
+nav{display:flex;gap:4px;overflow-x:auto;margin-top:10px;scrollbar-width:none}
+nav a{flex:none;padding:10px 14px;min-height:44px;display:flex;align-items:center;gap:6px;text-decoration:none;color:var(--mute);font-weight:600;font-size:15px;border-bottom:3px solid transparent}
+nav a[aria-current=page]{color:var(--ink);border-color:var(--ink)}
+nav .n{background:var(--red);color:#fff;border-radius:10px;font-size:12px;padding:0 7px;line-height:18px}
+.asel select{font:inherit;font-size:16px;font-weight:600;min-height:44px;padding:0 10px;border:2px solid var(--ink);border-radius:8px;background:var(--y);color:#111}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.off{font-size:12px;color:var(--mute)}
+</style>
+<header>
+  <div class="top"><a class="back" href="../" style="font-weight:600;color:var(--ink);text-decoration:none;min-height:44px;display:inline-flex;align-items:center">← Órdenes</a><h1 id="ttl">OF868 · REPISAS CLOSET CASA BEGONIA</h1><label class="asel"><span class="sr">Área</span><select id="area" aria-label="Área"></select></label><button class="btn pri" id="shareBtn" style="margin-left:auto;order:3">Imprimir / Compartir</button><span class="meta" id="meta">Repisas Closet Casa Begonia · 1 área · Listados 07/12/26</span></div>
+  <nav id="nav" aria-label="Secciones"></nav>
+</header>
+
+<style>
+main{padding:18px max(4vw,14px) 60px;max-width:1240px;margin:0 auto}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:50;display:none;align-items:flex-start;justify-content:center;padding:4vh 12px;overflow:auto}
+.modal.on{display:flex}
+.box{background:var(--bg);color:var(--ink);border-radius:12px;max-width:760px;width:100%;padding:18px 18px 14px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.box h2{font-size:22px;margin-bottom:10px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid var(--line);border-radius:8px;margin-bottom:8px;cursor:pointer}
+.opt input{width:20px;height:20px;margin-top:2px}
+.picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;max-height:34vh;overflow:auto;padding:6px;border:1px solid var(--line);border-radius:8px;margin-top:6px}
+.picks label{display:flex;gap:8px;align-items:center;font-size:14px;padding:6px;border-radius:6px;background:var(--con2);cursor:pointer;min-height:40px}
+.picks input{width:18px;height:18px;flex:none}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.row input[type=text]{font:inherit;font-size:16px;min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);flex:1 1 220px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-top:12px}
+.msg{font-size:14px;color:var(--mute);margin-top:8px;overflow-wrap:anywhere}
+#pa{display:none}
+.pp{padding:4px 0 18px}
+.pp h2.pt{font-size:22px;margin-bottom:8px}
+.pp img.plan{width:100%;height:auto;border:1px solid #ccc}
+@media print{
+ @page{size:landscape;margin:10mm}
+ header,main,.modal{display:none!important}
+ body{background:#fff;color:#111}
+ #pa{display:block}
+ .pp{break-after:page;padding:0}
+ .pp:last-child{break-after:auto}
+ .scroll{overflow:visible}
+ table{font-size:9px}th,td{padding:2px 4px}
+ .split{grid-template-columns:240px minmax(0,1fr)}
+ .pic img{max-height:220px}
+ .mhead{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .pp img.plan{max-height:180mm;width:auto;max-width:100%;display:block;margin:0 auto}
+ .stack thead{display:table-header-group!important}.stack tr{display:table-row!important}.stack td{display:table-cell!important;padding:3px 5px!important}.stack td::before{content:none!important}
+}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:space-between;margin-bottom:8px}
+.bar h2{font-size:26px}
+.hint{color:var(--mute);font-size:14px}
+.zoom{display:flex;gap:6px}
+.btn{min-height:44px;min-width:44px;padding:0 14px;border:1px solid var(--line);background:var(--bg);border-radius:8px;cursor:pointer;font-weight:600}
+.btn:hover{background:var(--con2)}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.viewer{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;height:70vh;touch-action:none;user-select:none;-webkit-user-select:none}
+.stage{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.stage img{display:block;width:100%;height:100%;pointer-events:none;-webkit-user-drag:none}
+.zhint{position:absolute;right:10px;bottom:10px;background:rgba(17,17,17,.75);color:#fff;font-size:12px;padding:3px 8px;border-radius:6px;pointer-events:none}
+.hs{position:absolute;border:1.5px solid rgba(230,180,0,.75);background:transparent;border-radius:3px;cursor:pointer;padding:0}
+.hs span{position:absolute;left:50%;top:-20px;transform:translateX(-50%);background:var(--y);color:#111;font-weight:700;font-size:11px;line-height:15px;padding:0 5px;border-radius:3px;white-space:nowrap;opacity:.9}
+.hs:hover,.hs:focus-visible{background:rgba(255,230,0,.18);border-color:#111}
+.hs.flash{animation:fl 1.1s ease 3}
+@keyframes fl{50%{background:rgba(255,230,0,.35);box-shadow:0 0 0 4px rgba(255,230,0,.7)}}
+.hs.unk{border-style:dashed}
+.viewer.clean .hs{border-color:transparent}.viewer.clean .hs span{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{min-height:44px;padding:0 14px;display:inline-flex;align-items:center;gap:8px;border-radius:8px;background:var(--con);text-decoration:none;color:var(--ink);font-weight:600;border:0;cursor:pointer}
+.chip b{font-size:18px}
+.chip small{color:var(--mute);font-weight:500}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.dA,.dB{background:var(--red)}.dR{background:var(--amb)}.dI{background:#6b7c93}
+</style>
+
+<style>
+.mhead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;background:#111;color:#fff;border-radius:10px;padding:14px 16px;margin-bottom:12px}
+.mno{font-size:44px;font-weight:700;line-height:1;background:var(--y);color:#111;border-radius:8px;padding:6px 12px}
+.mhead h2{font-size:clamp(20px,3vw,28px)}
+.mhead p{margin:4px 0 0;color:#cfcfca;font-size:14px}
+.alert{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:8px;background:light-dark(#fff6d6,#3a3214);border:1px solid var(--amb);margin-bottom:8px;font-size:15px}
+.alert.A,.alert.B{background:light-dark(#fde8e7,#3b1e1c);border-color:var(--red)}
+.alert .dot{margin-top:7px}
+.split{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:16px;margin:14px 0}
+.pic{background:#fff;border:1px solid var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;padding:10px;min-height:180px}
+.pic img{max-width:100%;max-height:300px}
+.pic .none{color:#777;font-size:14px;text-align:center}
+dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:15px}
+dt{color:var(--mute)}dd{margin:0;font-weight:500}
+h3{font-size:18px;margin:22px 0 8px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{background:var(--con);text-align:left;font-weight:600;padding:7px 8px;white-space:nowrap}
+td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td.c,th.c{text-align:center}
+tbody tr:nth-child(even){background:var(--con2)}
+.st{font-weight:700;white-space:nowrap}.ok{color:var(--grn)}.wr{color:var(--amb)}.bd{color:var(--red)}.inf{color:var(--mute)}
+.note{display:block;color:var(--mute);font-size:12px;font-weight:500}
+.sign{margin-top:22px;color:var(--mute);font-size:14px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink)}
+.card:hover{background:var(--con2)}
+.card .num{font-size:24px;font-weight:700;background:var(--con);border-radius:6px;padding:4px 10px;text-align:center;min-width:64px}
+.card .th{position:relative;width:96px;height:84px;background:#fff;border:1px solid var(--line);border-radius:8px;display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none}
+.card .th img{max-width:92%;max-height:92%;object-fit:contain}
+.card .th b{position:absolute;left:4px;top:4px;background:var(--y);color:#111;font-size:13px;line-height:17px;padding:0 5px;border-radius:4px}
+.card .th.no{background:var(--con)}.card .th.no b{position:static;font-size:22px;background:none;color:var(--ink)}
+.card .t{font-weight:600;font-size:15px}.card .d{color:var(--mute);font-size:13px}
+input[type=search]{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:min(100%,360px)}
+@media(max-width:700px){.split{grid-template-columns:minmax(0,1fr)}.mno{font-size:34px}.bar h2{font-size:22px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;color:var(--mute);white-space:normal}.stack td:empty{display:none}}
+</style>
+<main id="app" aria-live="polite"><p class="hint">Cargando la orden…</p></main>
+<div class="modal" id="md" role="dialog" aria-modal="true" aria-labelledby="mdt"><div class="box">
+  <h2 id="mdt">Imprimir o compartir</h2>
+  <label class="opt"><input type="radio" name="what" value="cur" checked><div><b>Lo que estoy viendo</b><div class="hint" id="curName"></div></div></label>
+  <label class="opt"><input type="radio" name="what" value="sel"><div><b>Elegir páginas</b><div class="hint">Planos y módulos, o escribe un rango</div></div></label>
+  <div id="selBox" hidden>
+    <div class="row"><input type="text" id="rng" placeholder="Ej.: 125, 118, 133-137, planta, e1" aria-label="Rango de páginas"><button class="btn" id="rngApply">Marcar</button></div>
+    <div class="row"><button class="btn" data-q="all">Todo</button><button class="btn" data-q="none">Nada</button><button class="btn" data-q="planos">Solo planos</button><button class="btn" data-q="e1">Elev. 1</button><button class="btn" data-q="e2">Elev. 2</button><button class="btn" data-q="e3">Elev. 3</button><button class="btn" data-q="e4">Elev. 4</button></div>
+    <div class="picks" id="picks"></div>
+  </div>
+  <div class="acts"><button class="btn" id="mdClose">Cerrar</button><button class="btn" id="doShare">Compartir enlace</button><button class="btn pri" id="doPrint">Imprimir / PDF</button></div>
+  <div class="msg" id="mdMsg" aria-live="polite"></div>
+</div></div>
+<div id="pa"></div>
+
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').querySelector('thead tr')?.cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>
+{
+const LV={A:['Acción','dA'],B:['Diferencia','dB'],R:['Revisar','dR'],I:['Info','dI']};
+const EST={pieza_ok:['✔ misma pieza','ok'],pieza_dif:['≈ ver nota','wr'],ok:['✔','ok'],codigo:['≈ código distinto','wr'],solo_b:['Solo despiece','inf'],solo_g:['Solo ensamble','inf'],cant:['✖ cantidades','bd']};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $app=document.getElementById('app'),$nav=document.getElementById('nav'),$area=document.getElementById('area');
+let D=null,AREA=null,lastPlan=null,flashTag=null,clean=false,PZ=null;
+try{clean=localStorage.getItem('fabclean')==='1'}catch(e){}
+const short=p=>p.slice(-5);
+const areaOf=k=>D.areas.find(a=>short(a.pres)===k);
+const byId=id=>D.modulos.find(m=>m.id===id);
+const planById=id=>{for(const a of D.areas)for(const p of a.planos)if(p.id===id)return [a,p];return [null,null]};
+const dots=m=>m.alertas.map(a=>`<span class="dot ${LV[a.nivel][1]}" title="${esc(LV[a.nivel][0])}"></span>`).join('');
+const X=v=>v?'●':'';
+
+function setArea(k){AREA=areaOf(k)||D.areas[0];$area.value=short(AREA.pres);try{localStorage.setItem('fabarea',short(AREA.pres))}catch(e){}}
+function navHtml(cur){
+  const items=AREA.planos.map(p=>[p.id,p.t]).concat([['modulos','Módulos'],['revisar','Revisar'],['materiales','Materiales'],['historial','Historial']]);
+  const nA=D.alertas.filter(a=>a.pres===AREA.pres&&(a.nivel==='A'||a.nivel==='B')).length;
+  $nav.innerHTML=items.map(([id,t])=>`<a href="#${id}" ${cur===id?'aria-current="page"':''}>${esc(t)}${id==='revisar'&&nA?` <span class="n">${nA}</span>`:''}</a>`).join('');
+  $nav.querySelector('[aria-current]')?.scrollIntoView({inline:'nearest',block:'nearest'});
+}
+
+function planView(a,p){
+  lastPlan=p.id;const isPlanta=!p.hs.length&&p.t==='Planta';
+  const pad=14;
+  // Estándar: la zona tocable cubre el mueble completo (no solo el número). Las piezas más pequeñas quedan encima.
+  const area=h=>h.b?(h.b[2]-h.b[0])*(h.b[3]-h.b[1]):(h.w+2*pad)*(h.h+2*pad);
+  const hs=[...p.hs].sort((u,v)=>area(v)-area(u)).map(h=>{const id=short(a.pres)+'-'+h.no;
+    const href=h.ok?`#m-${id}`:`#t-${id}`;
+    const [x,y,w,hh]=h.b?[h.b[0],h.b[1],h.b[2]-h.b[0],h.b[3]-h.b[1]]:[h.x-pad,h.y-pad,h.w+2*pad,h.h+2*pad];
+    return `<a class="hs ${h.ok?'':'unk'}" data-k="${esc(h.no)}" href="${href}" style="left:${x/p.w*100}%;top:${y/p.h*100}%;width:${w/p.w*100}%;height:${hh/p.h*100}%" aria-label="Módulo ${esc(h.no)}"><span>${esc(h.no)}</span></a>`}).join('');
+  const others=a.planos.filter(q=>q.id!==p.id);
+  const tags=[...new Set(p.hs.map(h=>h.no))];
+  const chips=(isPlanta?others.map(q=>`<a class="chip" href="#${q.id}"><b>${esc(q.t)}</b><small>${[...new Set(q.hs.map(h=>h.no))].join(' · ')||'ver plano'}</small></a>`).join('')
+    :tags.map(t=>{const m=byId(short(a.pres)+'-'+t);return m?`<a class="chip" href="#m-${m.id}"><b>${esc(t)}</b><small>${esc(m.nombre.toLowerCase().slice(0,38))}</small>${dots(m)}</a>`
+      :`<a class="chip" href="#t-${short(a.pres)}-${esc(t)}"><b>${esc(t)}</b><small>no está en los listados</small><span class="dot dA"></span></a>`}).join(''))
+    +D.modulos.filter(m=>m.pres===a.pres&&!m.cod.startsWith('ZOC')&&!a.planos.some(q=>q.hs.some(h=>h.no===m.no)))
+      .sort((x,y)=>(parseInt(x.no,10)||0)-(parseInt(y.no,10)||0))
+      .map(m=>`<a class="chip" href="#m-${m.id}"><b>${esc(m.no)}</b><small>${esc(m.nombre.toLowerCase().slice(0,30))} · sin número en el plano</small></a>`).join('')
+    +`<a class="chip" href="#modulos"><b>Todos</b><small>los módulos del área</small></a>`;
+  $app.innerHTML=`<div class="bar"><div><h2>${esc(a.nombre)} · ${esc(p.t)}</h2><div class="hint">${isPlanta?'Toca una elevación abajo para ver sus muebles':'Toca un número para ver la ficha del mueble'}</div></div>
+  <div class="zoom"><button class="btn" id="tg" aria-pressed="${clean}">${clean?'Mostrar marcas':'Ocultar marcas'}</button><button class="btn" data-z="-1" aria-label="Alejar">−</button><button class="btn" data-z="0" id="zp">Ajustar</button><button class="btn" data-z="1" aria-label="Acercar">+</button></div></div>
+  <div class="viewer${clean?' clean':''}" id="vw"><div class="stage" id="stg"><img src="${esc(p.img)}" alt="${esc(a.nombre)} ${esc(p.t)}">${hs}</div><div class="zhint" id="zh">Pellizca para acercar · doble toque</div></div>
+  <div class="chips">${chips}</div>`;
+  setupPZ(p);
+  document.getElementById('tg').onclick=()=>{clean=!clean;try{localStorage.setItem('fabclean',clean?'1':'0')}catch(e){}planView(a,p)};
+  if(flashTag){const el=$app.querySelector(`.hs[data-k="${CSS.escape(flashTag)}"]`);if(el)el.classList.add('flash');flashTag=null}
+}
+
+function setupPZ(p){
+  const vw=document.getElementById('vw'),st=document.getElementById('stg'),zh=document.getElementById('zh');
+  const AR=p.w/p.h;let bw=0,bh=0,ox=0,oy=0,s=1,tx=0,ty=0;
+  const fit=()=>{const avail=Math.max(260,window.innerHeight-vw.getBoundingClientRect().top-12);vw.style.height=avail+'px';
+    const W=vw.clientWidth,H=vw.clientHeight;if(W/H>AR){bh=H;bw=bh*AR}else{bw=W;bh=bw/AR}ox=(W-bw)/2;oy=(H-bh)/2;st.style.width=bw+'px';st.style.height=bh+'px';apply()};
+  const clamp=()=>{const W=vw.clientWidth,H=vw.clientHeight,w=bw*s,h=bh*s;tx=w<=W?(W-w)/2:Math.min(0,Math.max(W-w,tx));ty=h<=H?(H-h)/2:Math.min(0,Math.max(H-h,ty))};
+  const apply=()=>{if(s<=1){s=1;tx=ox;ty=oy}else clamp();st.style.transform=`translate(${tx}px,${ty}px) scale(${s})`;
+    document.getElementById('zp').textContent=s>1?Math.round(s*100)+'% · Ajustar':'Ajustar';zh.style.display=s>1?'none':''};
+  const zoomAt=(ns,cx,cy)=>{ns=Math.min(5,Math.max(1,ns));const r=vw.getBoundingClientRect(),px=cx-r.left,py=cy-r.top;if(s<=1){tx=ox;ty=oy}tx=px-(px-tx)*ns/s;ty=py-(py-ty)*ns/s;s=ns;apply()};
+  const pts=new Map();let moved=false,last=null,pinch=null,lastTap=0;
+  vw.addEventListener('pointerdown',e=>{pts.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=false;if(pts.size===2){const [a,b]=[...pts.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),s}}last={x:e.clientX,y:e.clientY}});
+  vw.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(pts.size===2&&pinch){const [a,b]=[...pts.values()];zoomAt(pinch.s*Math.hypot(a.x-b.x,a.y-b.y)/pinch.d,(a.x+b.x)/2,(a.y+b.y)/2);moved=true;return}
+    if(last){const dx=e.clientX-last.x,dy=e.clientY-last.y;if(Math.abs(dx)+Math.abs(dy)>4)moved=true;if(moved&&s>1){tx+=dx;ty+=dy;apply();vw.setPointerCapture?.(e.pointerId)}last={x:e.clientX,y:e.clientY}}});
+  const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=null;if(!pts.size)last=null};
+  vw.addEventListener('pointerup',e=>{const was=moved;up(e);if(was)return;const now=Date.now();if(now-lastTap<300&&!e.target.closest('.hs')){zoomAt(s>1?1:2.5,e.clientX,e.clientY);lastTap=0}else lastTap=now});
+  vw.addEventListener('pointercancel',up);
+  vw.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation()}},true);
+  vw.addEventListener('wheel',e=>{e.preventDefault();zoomAt(s*(e.deltaY<0?1.15:1/1.15),e.clientX,e.clientY)},{passive:false});
+  $app.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>{const d=+b.dataset.z,r=vw.getBoundingClientRect();if(d===0){s=1;apply()}else zoomAt(s*(d>0?1.5:1/1.5),r.left+r.width/2,r.top+r.height/2)});
+  if(PZ)window.removeEventListener('resize',PZ);PZ=()=>fit();window.addEventListener('resize',PZ);window.scrollTo(0,0);requestAnimationFrame(fit);
+}
+
+function tbl(head,rows,cls=''){return `<div class="scroll"><table class="${cls}"><thead><tr>${head.map(h=>`<th class="${h[1]||''}">${esc(h[0])}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`}
+function modHtml(m,pr){
+  const a=D.areas.find(x=>x.pres===m.pres);
+  const al=m.alertas.map(x=>`<div class="alert ${x.nivel}"><span class="dot ${LV[x.nivel][1]}"></span><div><b>${esc(LV[x.nivel][0])}:</b> ${esc(x.texto)}</div></div>`).join('');
+  const ub=m.ubic.map(e=>{const p=a.planos.find(q=>q.t===e);return p?`<button class="chip" data-plan="${p.id}" data-tag="${esc(m.no)}">Ver en ${esc(e)}</button>`:''}).join('');
+  const fr=m.frentes.length?`<h3>Frentes</h3>`+tbl([['Ref.'],['Pieza'],['Cant.','n'],['Largo','n'],['Alto','n'],['Panel'],['Perf. sup','c'],['Perf. inf','c'],['Perf. izq','c'],['Perf. der','c']],
+     m.frentes.map(f=>`<tr><td>${esc(f.ref)}</td><td>${esc(f.pieza)}</td><td class="n"><b>${esc(f.cant)}</b></td><td class="n">${esc(f.largo)}</td><td class="n">${esc(f.alto)}</td><td>${esc(f.panel)}</td><td class="c">${X(f.p_sup)}</td><td class="c">${X(f.p_inf)}</td><td class="c">${X(f.p_izq)}</td><td class="c">${X(f.p_der)}</td></tr>`),'stack'):'';
+  const pz=m.piezas.length?`<h3>Despiece · semielaborados</h3>`+tbl([['Ref.'],['Pieza'],['Cant.','n'],['Color'],['Med. largo','n'],['Med. prof.','n'],['Corte largo','n'],['Corte prof.','n'],['Esp.','n'],['Tablero'],['Canto L1','c'],['Canto L2','c'],['Canto A1','c'],['Canto A2','c']],
+     m.piezas.map(p=>`<tr><td>${esc(p.ref)}</td><td>${esc(p.pieza)}</td><td class="n"><b>${esc(p.cant)}</b></td><td>${esc(p.color)}</td><td class="n">${esc(p.m_largo)}</td><td class="n">${esc(p.m_prof)}</td><td class="n">${esc(p.c_largo)}</td><td class="n">${esc(p.c_prof)}</td><td class="n">${esc(p.esp)}</td><td>${esc(p.tablero)}</td><td class="c">${X(p.k_l1)}</td><td class="c">${X(p.k_l2)}</td><td class="c">${X(p.k_a1)}</td><td class="c">${X(p.k_a2)}</td></tr>`),'stack'):'';
+  const hw=m.hw.length?`<h3>Herrajes, perfiles y componentes · despiece ↔ ensamble</h3>`+tbl([['Categoría'],['Ref. despiece'],['Ref. ensamble'],['Descripción'],['Cant. desp.','n'],['Cant. ens.','n'],['Color'],['Medida desp.'],['Medida ens.'],['Cruce']],
+     m.hw.map(r=>{const e=EST[r.estado]||['',''];return `<tr><td>${esc(r.cat)}</td><td>${esc(r.refb||'—')}</td><td>${esc(r.refg||'—')}</td><td>${esc(r.desc)}</td><td class="n"><b>${esc(r.cb||'—')}</b></td><td class="n"><b>${esc(r.cg||'—')}</b></td><td>${esc(r.color||'—')}</td><td>${esc(r.medb||'—')}</td><td>${esc(r.medg||'—')}</td><td><span class="st ${e[1]}">${esc(e[0])}</span>${r.nota?`<span class="note">${esc(r.nota)}</span>`:''}</td></tr>`}),'stack'):'';
+  return `<div class="mhead"><div class="mno">${esc(m.no)}</div><div><h2>${esc(m.nombre)}</h2><p>${esc(a.nombre)} · ${esc(m.pres)} · Código ${esc(m.cod)} · ${esc(m.dim)}</p></div></div>${al}
+  <div class="split"><div class="pic">${m.img?`<img src="${esc(m.img)}" alt="Dibujo del módulo ${esc(m.no)}">`:`<div class="none">Sin dibujo en el listado de ensamble</div>`}</div>
+  <div><dl><dt>Colores</dt><dd>${esc(m.color||'—')}</dd><dt>Dimensiones</dt><dd>${esc(m.dim||'—')}</dd><dt>En planos</dt><dd>${esc(m.ubic.join(', ')||'Sin número en los planos')}</dd><dt>Páginas origen</dt><dd>Despiece ${esc(m.pag_b.join(', '))} · Ensamble ${m.pag_g?esc(m.pag_g):'no aparece'}</dd></dl>
+  ${pr?'':`<div class="chips">${ub}</div>`}</div></div>${fr}${pz}${hw}<p class="sign">Revisado por: ______________________ Fecha: __________</p>`;
+}
+function modView(m){
+  $app.innerHTML=`<div class="bar"><a class="btn" href="#${lastPlan||(AREA.planos[0]?AREA.planos[0].id:'modulos')}" style="display:inline-flex;align-items:center;text-decoration:none">${AREA.planos.length?'← Volver al plano':'← Volver a módulos'}</a></div>`+modHtml(m);
+  $app.querySelectorAll('[data-plan]').forEach(b=>b.onclick=()=>{flashTag=b.dataset.tag;location.hash=b.dataset.plan});
+}
+function unkView(k,no){
+  const a=areaOf(k);
+  $app.innerHTML=`<div class="bar"><a class="btn" href="#${lastPlan||(a.planos[0]?a.planos[0].id:'modulos')}" style="display:inline-flex;align-items:center;text-decoration:none">${a.planos.length?'← Volver al plano':'← Volver a módulos'}</a></div>
+  <div class="mhead"><div class="mno">${esc(no)}</div><div><h2>Este número no está en los listados</h2><p>${esc(a.nombre)} · aparece en los planos, pero ni el despiece ni el ensamble lo traen.</p></div></div>
+  <div class="alert A"><span class="dot dA"></span><div><b>Confirmar antes de cortar.</b> Puede ser una pieza repetida agrupada bajo otro número con cantidad 2, o puede faltar en los listados.</div></div>
+  <div class="chips"><a class="chip" href="#modulos"><b>Ver módulos</b><small>de ${esc(a.nombre.toLowerCase())}</small></a></div>`;
+}
+function listView(){
+  const num=m=>parseInt(m.no,10)||0,ms=D.modulos.filter(m=>m.pres===AREA.pres).sort((x,y)=>num(x)-num(y));
+  $app.innerHTML=`<div class="bar"><h2>${esc(AREA.nombre)} · módulos (${ms.length})</h2><input type="search" id="q" placeholder="Buscar en toda la orden" aria-label="Buscar módulo"></div><div class="list" id="L"></div>`;
+  const L=document.getElementById('L'),q=document.getElementById('q');
+  const card=m=>`<a class="card" href="#m-${esc(m.id)}">${m.img?`<div class="th"><img src="${esc(m.img)}" alt="" loading="lazy"><b>${esc(m.no)}</b></div>`:`<div class="th no"><b>${esc(m.no)}</b></div>`}<div><div class="t">${esc(m.nombre)}</div><div class="d">${esc(m.dim)} · ${esc(m.ubic.join(', ')||'sin número en planos')}${m.pres!==AREA.pres?' · '+esc(D.areas.find(a=>a.pres===m.pres).nombre):''}</div><div>${dots(m)}</div></div></a>`;
+  const draw=()=>{const s=q.value.trim().toLowerCase();const src=s?D.modulos.filter(m=>(m.no+' '+m.nombre+' '+m.dim+' '+m.cod).toLowerCase().includes(s)).sort((x,y)=>(x.pres>y.pres)-(x.pres<y.pres)||num(x)-num(y)):ms;L.innerHTML=src.map(card).join('')||'<p class="hint">Ningún módulo coincide.</p>'};
+  q.oninput=draw;draw();
+}
+function revView(){
+  const al=D.alertas.filter(a=>a.pres===AREA.pres);
+  $app.innerHTML=`<div class="bar"><h2>${esc(AREA.nombre)} · puntos a revisar</h2></div><p class="hint">Salen de cruzar el despiece, el ensamble y los planos. No se cambió nada del contenido.</p>`+
+  (al.map(a=>{const k=short(a.pres);const links=(a.modulo.match(/\d+/g)||[]).map(n=>byId(k+'-'+n)?`<a href="#m-${k}-${n}">${n}</a>`:`<a href="#t-${k}-${n}">${n}</a>`).join(' · ')||esc(a.modulo);
+    return `<div class="alert ${a.nivel}"><span class="dot ${LV[a.nivel][1]}"></span><div><b>${esc(LV[a.nivel][0])} · ${links}</b><br>${esc(a.texto)}</div></div>`}).join('')||'<p class="hint">Sin puntos a revisar en esta área.</p>');
+}
+function histView(){
+  const H=(D.historial||[]).slice().reverse();
+  $app.innerHTML=`<div class="bar"><h2>Historial de la OF ${esc(D.orden.of)}</h2></div><p class="hint">Cada vez que diseño sube una versión nueva de los planos o listados, la app se actualiza sola y aquí queda qué cambió.</p>`+
+  (H.map((h,i)=>`<div class="alert ${i?'I':'R'}"><span class="dot ${i?'dI':'dR'}"></span><div><b>Versión ${esc(h.n)} · ${esc(h.fecha)}${i?'':' · vigente'}${h.autor?' · '+esc(h.autor):''}</b><br>${h.cambios.map(c=>esc(c)).join('<br>')}</div></div>`).join('')||'<p class="hint">Sin historial.</p>');
+}
+function matView(){
+  const R=D.resumen,nm=id=>{const m=byId(id);return m?`<a href="#m-${esc(id)}">${esc(m.no)}</a>`:esc(id)};
+  const inA=e=>e.mods.some(id=>id.startsWith(short(AREA.pres)));
+  $app.innerHTML=`<div class="bar"><h2>Materiales · toda la orden ${esc(D.orden.of)}</h2></div><p class="hint">Totales de todas las áreas sumando el despiece. Resaltados los que usa ${esc(AREA.nombre)}. Área y canto son cálculos, sin merma.</p>
+  <h3>Herrajes, perfiles y zócalos</h3>`+tbl([['Categoría'],['Ref.'],['Descripción'],['Color'],['Largo','n'],['Cant.','n'],['Módulos de esta área']],R.herrajes.map(e=>`<tr${inA(e)?' style="font-weight:600"':''}><td>${esc(e.cat)}</td><td>${esc(e.ref)}</td><td>${esc(e.desc)}</td><td>${esc(e.color)}</td><td class="n">${esc(e.largo||'—')}</td><td class="n"><b>${esc(e.cant)}</b></td><td>${e.mods.filter(id=>id.startsWith(short(AREA.pres))).map(nm).join(', ')||'—'}</td></tr>`),'stack')+
+  `<h3>Tableros</h3>`+tbl([['Tablero'],['Color'],['Piezas','n'],['Área de corte m²','n'],['Canto m','n']],R.tableros.map(e=>`<tr><td>${esc(e.tablero)}</td><td>${esc(e.color)}</td><td class="n"><b>${esc(e.pzs)}</b></td><td class="n">${e.m2.toFixed(2)}</td><td class="n">${e.canto.toFixed(2)}</td></tr>`),'stack')+
+  `<h3>Frentes</h3>`+tbl([['Ref.'],['Frente'],['Panel'],['Piezas','n'],['Área m²','n']],R.frentes.map(e=>`<tr><td>${esc(e.ref)}</td><td>${esc(e.frente)}</td><td>${esc(e.panel)}</td><td class="n"><b>${esc(e.pzs)}</b></td><td class="n">${e.m2.toFixed(2)}</td></tr>`),'stack');
+}
+
+// ---- imprimir / compartir (ids en el enlace: p<plano> o m<area>x<no>, unidos con "-")
+const enc=k=>k.startsWith('m-')?'m'+k.slice(2).replace('-','x'):'p'+k.replace('-','x');
+const dec=t=>t[0]==='m'?'m-'+t.slice(1).replace('x','-'):t.slice(1).replace('x','-');
+const keyTitle=k=>k.startsWith('m-')?(()=>{const m=byId(k.slice(2));return m?'Módulo '+m.no+' ('+D.areas.find(a=>a.pres===m.pres).nombre+')':k})():(()=>{const [a,p]=planById(k);return a?a.nombre+' · '+p.t:k})();
+function curItems(){const h=(location.hash||'').slice(1);if(planById(h)[1])return [h];if(h.startsWith('m-')&&byId(h.slice(2)))return [h];if(h.startsWith('sel-'))return parseSel(h);return null}
+function parseSel(h){return h.slice(4).split('-').map(dec).filter(k=>k.startsWith('m-')?byId(k.slice(2)):planById(k)[1])}
+function pageHtml(k){if(k.startsWith('m-')){const m=byId(k.slice(2));return m?`<section class="pp">${modHtml(m,true)}</section>`:''}
+  const [a,p]=planById(k);return `<section class="pp"><h2 class="pt">OF${esc(D.orden.of)} · ${esc(a.nombre)} · ${esc(p.t)}</h2><img class="plan" src="${esc(p.img)}" alt=""></section>`}
+const setMsg=t=>{document.getElementById('mdMsg').textContent=t};
+function doPrint(items){const pa=document.getElementById('pa');pa.innerHTML=items?items.map(pageHtml).join(''):`<section class="pp">${$app.innerHTML}</section>`;
+  Promise.all([...pa.querySelectorAll('img')].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r}))).then(()=>{try{window.print()}catch(e){}
+    if(!/github\.io$/.test(location.hostname))setMsg('Si no se abrió la ventana de impresión, abre la versión publicada (GitHub) e imprime desde ahí.')})}
+function selUrl(items){const base=location.href.split('#')[0];if(!items)return location.href;return base+'#'+(items.length===1?items[0]:'sel-'+items.map(enc).join('-'))}
+async function doShare(items){const url=selUrl(items),title='OF'+D.orden.of+' · '+(items?items.map(keyTitle).join(', '):'Fábrica');
+  if(navigator.share){try{await navigator.share({title,url});setMsg('Listo.');return}catch(e){if(e&&e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(url);setMsg('Enlace copiado: '+url)}catch(e){setMsg('Copia este enlace: '+url)}}
+function chosen(){if(document.querySelector('input[name=what]:checked').value==='cur')return curItems();return [...document.querySelectorAll('#picks input:checked')].map(i=>i.value)}
+function fillPicks(){const pk=document.getElementById('picks');
+  pk.innerHTML=AREA.planos.map(p=>`<label><input type="checkbox" value="${p.id}">${esc(p.t)}</label>`).join('')+
+    D.modulos.filter(m=>m.pres===AREA.pres).sort((x,y)=>(parseInt(x.no,10)||0)-(parseInt(y.no,10)||0)).map(m=>`<label><input type="checkbox" value="m-${esc(m.id)}"><b>${esc(m.no)}</b> <span class="hint">${esc(m.nombre.toLowerCase().slice(0,22))}</span></label>`).join('');
+  const row=document.querySelector('#selBox .row:nth-of-type(2)');
+  row.innerHTML=`<button class="btn" data-q="all">Todo el área</button><button class="btn" data-q="none">Nada</button><button class="btn" data-q="planos">Solo planos</button>`+AREA.planos.filter(p=>p.hs.length).map(p=>`<button class="btn" data-q="${p.id}">${esc(p.t)}</button>`).join('');
+  row.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const q=b.dataset.q;
+    if(q==='all')mark(()=>true);else if(q==='none')mark(()=>false);else if(q==='planos')mark(v=>!v.startsWith('m-'));
+    else{const p=AREA.planos.find(x=>x.id===q);const t=new Set(p.hs.filter(h=>h.ok).map(h=>'m-'+short(AREA.pres)+'-'+h.no));mark((v,c)=>c||v===q||t.has(v))}});
+}
+function openMd(){setMsg('');const ci=curItems();document.getElementById('curName').textContent=ci?ci.map(keyTitle).join(', '):'La pantalla actual tal como se ve';
+  document.getElementById('rng').placeholder='Ej.: 21, 22, 19-26, planta, e1';fillPicks();document.getElementById('md').classList.add('on')}
+function mark(fn){document.querySelectorAll('#picks input').forEach(i=>i.checked=fn(i.value,i.checked));document.querySelector('input[value=sel]').checked=true;document.getElementById('selBox').hidden=false}
+function rangeSet(txt){const want=new Set(),k=short(AREA.pres),ms=D.modulos.filter(m=>m.pres===AREA.pres);
+  txt.toLowerCase().split(/[\s,;]+/).filter(Boolean).forEach(t=>{const r=t.match(/^(\d+)-(\d+)$/);
+    if(r){const a=Math.min(+r[1],+r[2]),b=Math.max(+r[1],+r[2]);ms.filter(m=>+m.no>=a&&+m.no<=b).forEach(m=>want.add('m-'+m.id))}
+    else if(t==='planta'){const p=AREA.planos.find(p=>p.t==='Planta');if(p)want.add(p.id)}
+    else if(/^(e|elev\D*|a|alzado\D*)\d$/.test(t)){const n=t.slice(-1);const p=AREA.planos.find(p=>p.t.endsWith(' '+n));if(p)want.add(p.id)}
+    else if(byId(k+'-'+t))want.add('m-'+k+'-'+t)});return want}
+function initShare(){const md=document.getElementById('md'),close=()=>md.classList.remove('on');
+  document.getElementById('shareBtn').onclick=openMd;document.getElementById('mdClose').onclick=close;
+  md.addEventListener('click',e=>{if(e.target===md)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+  document.querySelectorAll('input[name=what]').forEach(r=>r.onchange=()=>{document.getElementById('selBox').hidden=document.querySelector('input[name=what]:checked').value!=='sel'});
+  document.getElementById('rngApply').onclick=()=>{const w=rangeSet(document.getElementById('rng').value);mark(v=>w.has(v));setMsg(w.size?w.size+' páginas marcadas.':'No reconocí ese rango.')};
+  document.getElementById('doPrint').onclick=()=>{const it=chosen();if(it&&!it.length){setMsg('Marca al menos una página.');return}doPrint(it)};
+  document.getElementById('doShare').onclick=()=>{const it=chosen();if(it&&!it.length){setMsg('Marca al menos una página.');return}doShare(it)}}
+function selView(items){$app.innerHTML=`<div class="bar"><h2>Selección (${items.length} páginas)</h2><button class="btn pri" id="selPrint">Imprimir / PDF</button></div>`+items.map(pageHtml).join('<hr style="border:0;border-top:1px dashed var(--line);margin:18px 0">');
+  document.getElementById('selPrint').onclick=()=>doPrint(items)}
+
+function route(){
+  if(!D)return;document.getElementById('md').classList.remove('on');
+  let h=(location.hash||'').slice(1);let cur=h;
+  const [pa,pp]=planById(h);
+  if(pp){setArea(short(pa.pres));planView(pa,pp)}
+  else if(h.startsWith('m-')&&byId(h.slice(2))){const m=byId(h.slice(2));setArea(short(m.pres));modView(m);cur='modulos'}
+  else if(h.startsWith('t-')){const [k,no]=h.slice(2).split('-');if(areaOf(k)){setArea(k);unkView(k,no);cur='revisar'}}
+  else if(h.startsWith('sel-')&&parseSel(h).length){selView(parseSel(h));cur='modulos'}
+  else if(h==='modulos')listView();else if(h==='revisar')revView();else if(h==='materiales')matView();else if(h==='historial')histView();
+  else{const p=AREA.planos.find(x=>x.hs.length)||AREA.planos[0];location.replace('#'+(p?p.id:'modulos'));return}
+  navHtml(cur);if(!pp)window.scrollTo(0,0);
+}
+// Al cambiar de cuarto se mantiene la pestaña que se está viendo (Módulos, Revisar, Materiales o el mismo tipo de plano).
+$area.onchange=()=>{const h=(location.hash||'').slice(1);setArea($area.value);
+  const first=AREA.planos.find(x=>x.hs.length)||AREA.planos[0];
+  if(h==='modulos'||h==='revisar'||h==='materiales'||h==='historial'){route();return}
+  const [pa,pp]=planById(h);
+  if(pp){const suf=pp.id.split('-')[1];location.hash=((AREA.planos.find(x=>x.id.endsWith('-'+suf))||first)||{id:'modulos'}).id;return}
+  if(h.startsWith('m-')||h.startsWith('sel-')){location.hash='modulos';return}
+  if(h.startsWith('t-')){location.hash='revisar';return}
+  location.hash=first?first.id:'modulos'};
+window.addEventListener('hashchange',route);
+fetch('data.json?v=202612071314',{cache:'no-cache'}).then(r=>r.json()).then(j=>{D=j;
+  if(D.version){const $m=document.getElementById('meta');$m.innerHTML=$m.textContent+` · <b>Actualizada ${esc(D.version.fecha)}</b> (versión ${esc(D.version.n)})`}
+  $area.innerHTML=D.areas.map(a=>`<option value="${short(a.pres)}">${esc(a.nombre)} · ${esc(a.pres)}</option>`).join('');
+  let k=null;try{k=localStorage.getItem('fabarea')}catch(e){}setArea(k);initShare();route()})
+ .catch(()=>{$app.innerHTML='<p class="hint">No se pudieron cargar los datos de la orden. Revisa la conexión y recarga; si ya la abriste antes con Wi-Fi, debería abrir sin internet.</p>'});
+if('serviceWorker' in navigator&&location.protocol==='https:'&&/(github\.io|pages\.dev)$/.test(location.hostname)){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+}
+</script>
+</body>
+</html>
