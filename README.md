@@ -87,3 +87,13 @@ Los datos ya están estructurados en `data.json` (por módulo: piezas con medida
 3. **Costeo:** precio por m² y por herraje, con el cuadro de costos de Teowin.
 4. **Integración:** exportar a n8n/HubSpot (JSON o CSV), y conectar etapas de producción con la pantalla de fábrica.
 5. **Trazabilidad:** escanear la etiqueta de una pieza y abrir su módulo en la app.
+
+---
+
+## Cambios de Caribbean (dic-2026)
+
+- **Un solo sitio para la fábrica:** ya no hay un repositorio por OF. `docs/index.html` es la página principal con todas las órdenes (búsqueda, versión, fecha de actualización y puntos de acción). Cada OF vive en `docs/ofNNN/` y su app tiene el botón «← Órdenes» para volver.
+- **Publicar:** `./pipeline/correr_of.sh "<carpeta OF>" trabajo/ofNNN "$PWD/docs"` (el tercer argumento publica). También se puede publicar aparte con `python3 pipeline/publicar.py trabajo/ofNNN docs`.
+- **Versiones:** cada vez que diseño sube una versión nueva de una OF, se vuelve a correr y se publica directo (no hay paso de aprobación). `pipeline/historial.py` compara contra lo publicado y guarda en la app la versión, la fecha y qué cambió (módulos agregados/quitados, medidas, color, piezas, frentes y herrajes). La app muestra «Actualizada … (versión N)» arriba y la pestaña **Historial**. Si no cambió nada, no se crea versión nueva.
+- **Encabezado del PDF:** el rango de presupuestos y las páginas de B y G se calculan por OF (antes estaban fijos de la OF869).
+- **Planos con nombre corto:** algunas carpetas traen `PLANTA.pdf` / `ELEVACIONn.pdf` sin el prefijo `20-xxxxx AREA - `. Pendiente: que `preparar.py` tome el presupuesto y la referencia del listado G cuando falte el prefijo.

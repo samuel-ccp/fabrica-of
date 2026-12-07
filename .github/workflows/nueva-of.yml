@@ -9,6 +9,7 @@ permissions: { contents: write, issues: write }
 jobs:
   procesar:
     runs-on: ubuntu-latest
+    concurrency: { group: publicar-sitio, cancel-in-progress: false }   # una OF a la vez: todas escriben en docs/ofs.json
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get update && sudo apt-get install -y tesseract-ocr poppler-utils fonts-dejavu-core
@@ -23,9 +24,9 @@ jobs:
         env: { NOMBRE: "${{ github.event.client_payload.nombre || inputs.nombre }}" }
         run: |
           OF=$(echo "$NOMBRE" | grep -oE '[0-9]+' | head -1)
-          ./pipeline/correr_of.sh "entrada/$NOMBRE" "trabajo/of$OF" | tee verificacion.txt
-          mkdir -p docs/of$OF && cp -r trabajo/of$OF/app/* docs/of$OF/
-          cp trabajo/of$OF/*Archivo\ de\ fabrica.pdf docs/of$OF/ || true
+          # Corre la OF y la publica dentro del sitio único (docs/): página principal + docs/ofNNN/.
+          # Si la OF ya existía, publicar.py compara contra la versión publicada y agrega la entrada al Historial.
+          ./pipeline/correr_of.sh "entrada/$NOMBRE" "trabajo/of$OF" "$PWD/docs" | tee verificacion.txt
           echo "OF=$OF" >> $GITHUB_ENV
       - name: Publicar
         run: |

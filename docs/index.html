@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Órdenes de fabricación</title>
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Página principal de la fábrica: misma voz que la app de cada OF (blanco, negro, concreto, amarillo de seguridad solo en lo tocable). */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#111111,#ededea);--mute:light-dark(#5f5f5b,#a3a39e);--con:light-dark(#d8d8d4,#2b2b29);--con2:light-dark(#efefec,#232321);--line:light-dark(#c4c4bf,#3d3d3a);--y:#ffe600;--red:light-dark(#b42318,#ff8a80)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1a19;--ink:#ededea;--mute:#a3a39e;--con:#2b2b29;--con2:#232321;--line:#3d3d3a;--red:#ff8a80}}
+:root[data-theme=dark]{--bg:#1a1a19;--ink:#ededea;--mute:#a3a39e;--con:#2b2b29;--con2:#232321;--line:#3d3d3a;--red:#ff8a80}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif}
+header{padding:18px max(4vw,16px) 14px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+h1{margin:0;font-size:24px;line-height:1.1}
+.sub{color:var(--mute);font-size:14px;margin-top:4px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.tools input{flex:1 1 260px;font:inherit;font-size:17px;min-height:48px;padding:0 14px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink)}
+main{padding:16px max(4vw,16px) 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+a.of{display:block;text-decoration:none;color:inherit;border:2px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--con2);min-height:44px}
+a.of:hover,a.of:focus-visible{border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.num{display:inline-block;background:var(--y);color:#111;font-weight:700;font-size:20px;padding:2px 10px;border-radius:6px}
+.obra{font-weight:700;font-size:18px;margin-top:8px;line-height:1.2}
+.det{color:var(--mute);font-size:14px;margin-top:6px}
+.upd{font-size:14px;margin-top:8px}
+.al{display:inline-block;margin-left:6px;background:var(--red);color:#fff;border-radius:10px;font-size:12px;font-weight:700;padding:0 8px;line-height:20px}
+.new{display:inline-block;margin-left:6px;border:1px solid var(--ink);border-radius:10px;font-size:12px;font-weight:700;padding:0 8px;line-height:18px}
+.empty{color:var(--mute)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Órdenes de fabricación</h1>
+  <div class="sub" id="sub">Cargando…</div>
+  <div class="tools"><input id="q" type="search" placeholder="Buscar OF, cliente o proyecto" aria-label="Buscar orden de fabricación"></div>
+</header>
+<main id="list" aria-live="polite"></main>
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $l=document.getElementById('list'),$q=document.getElementById('q'),$s=document.getElementById('sub');
+let OFS=[];
+// Una OF se marca "Nueva/actualizada" si cambió en las últimas 48 horas.
+const reciente=o=>o.ts&&(Date.now()-o.ts)<48*3600*1000;
+function render(){
+  const q=$q.value.trim().toLowerCase();
+  const L=OFS.filter(o=>!q||(`of${o.of} ${o.of} ${o.obra}`).toLowerCase().includes(q));
+  $l.innerHTML=L.map(o=>`<a class="of" href="${esc(o.carpeta)}/">
+    <span class="num">OF${esc(o.of)}</span>${o.alertas?`<span class="al" title="Puntos de acción">${o.alertas}</span>`:''}${reciente(o)?'<span class="new">Nueva / actualizada</span>':''}
+    <div class="obra">${esc(o.obra)}</div>
+    <div class="det">${o.areas} ${o.areas===1?'área':'áreas'} · ${o.modulos} módulos</div>
+    <div class="upd">Actualizada <b>${esc(o.fecha)}</b> · versión ${esc(o.version)}</div></a>`).join('')
+   ||'<p class="empty">No hay órdenes que coincidan con la búsqueda.</p>';
+}
+fetch('ofs.json?v='+Date.now(),{cache:'no-cache'}).then(r=>r.json()).then(j=>{
+  OFS=j.ofs.sort((a,b)=>(+b.of)-(+a.of));
+  $s.textContent=`${OFS.length} ${OFS.length===1?'orden':'órdenes'} · última actualización ${j.actualizado}`;
+  render();
+}).catch(()=>{$s.textContent='No se pudo cargar la lista. Revisa la conexión y recarga.'});
+$q.addEventListener('input',render);
+}
+</script>
+</body>
+</html>

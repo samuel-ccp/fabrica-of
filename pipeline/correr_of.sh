@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Corre todo el proceso de una OF. Uso: ./correr_of.sh "<carpeta de la OF>" <trabajo>
+# Corre todo el proceso de una OF. Uso: ./correr_of.sh "<carpeta de la OF>" <trabajo> [<carpeta del sitio, ej. $PWD/docs>]
 #   <trabajo> es una carpeta de trabajo nueva (ej. of870). config.json se genera solo; si ya existe, se respeta.
 set -euo pipefail
 OF="$1"; W="$2"; K="$(cd "$(dirname "$0")" && pwd)"
@@ -17,5 +17,6 @@ python3 "$K/build.py" data.json "$NOMBRE" app_build   # 5. PDF de fábrica + dat
 python3 "$K/exportar_app.py" app_build app "$K/../app"   # 6. app plana
 python3 "$K/zonas.py" app/data.json                   # 7. zonas tocables del mueble completo (+ revision/*.jpg)
 python3 "$K/verificar.py" app/data.json               # 8. verificación: todos los módulos tocables
-python3 "$K/historial.py" app "${OF_PUBLICADA:-}"        # 9. historial de versiones (OF_PUBLICADA = carpeta de la versión publicada anterior)
+python3 "$K/historial.py" app                               # 9. historial (versión local; publicar.py la compara contra lo publicado)
+if [ -n "${3:-}" ]; then python3 "$K/publicar.py" . "$3"; fi   # 10. publicar en el sitio único de la fábrica (opcional)
 echo "Listo: PDF '$NOMBRE', app en $W/app, revisión visual en $W/revision/"
