@@ -1,0 +1,36 @@
+# PROPUESTA (sin probar) — Corre el proceso completo cuando el vigilante de Drive avisa de una OF nueva,
+# publica la app en GitHub Pages bajo /ofNNN/ y abre un Issue con el resultado de la verificación.
+name: nueva-of
+on:
+  repository_dispatch: { types: [nueva-of] }
+  workflow_dispatch:
+    inputs: { folderId: { required: true }, nombre: { required: true } }
+permissions: { contents: write, issues: write }
+jobs:
+  procesar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y tesseract-ocr poppler-utils fonts-dejavu-core
+      - run: pip install pdfplumber reportlab pillow numpy opencv-python-headless pytesseract google-api-python-client google-auth
+      - name: Descargar la carpeta de la OF
+        env:
+          GDRIVE_SA_JSON: ${{ secrets.GDRIVE_SA_JSON }}
+          FOLDER_ID: ${{ github.event.client_payload.folderId || inputs.folderId }}
+          NOMBRE: ${{ github.event.client_payload.nombre || inputs.nombre }}
+        run: python3 automatizacion/descargar_drive.py "$FOLDER_ID" "entrada/$NOMBRE"
+      - name: Proceso
+        env: { NOMBRE: "${{ github.event.client_payload.nombre || inputs.nombre }}" }
+        run: |
+          OF=$(echo "$NOMBRE" | grep -oE '[0-9]+' | head -1)
+          ./pipeline/correr_of.sh "entrada/$NOMBRE" "trabajo/of$OF" | tee verificacion.txt
+          mkdir -p docs/of$OF && cp -r trabajo/of$OF/app/* docs/of$OF/
+          cp trabajo/of$OF/*Archivo\ de\ fabrica.pdf docs/of$OF/ || true
+          echo "OF=$OF" >> $GITHUB_ENV
+      - name: Publicar
+        run: |
+          git config user.name "fabrica-bot"; git config user.email "fabrica-bot@users.noreply.github.com"
+          git add docs && git commit -m "OF${OF}: archivo de fábrica y app" && git push
+      - name: Resultado
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh issue create --title "OF${OF} lista para revisar" --body "$(tail -20 verificacion.txt)"

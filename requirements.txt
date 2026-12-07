@@ -1,0 +1,6 @@
+pdfplumber
+reportlab
+pillow
+numpy
+opencv-python-headless
+pytesseract

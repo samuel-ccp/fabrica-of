@@ -1,0 +1,51 @@
+# Estándar de lectura de rótulos: método A (OCR de la página completa) + método B (pares de corchetes leídos uno a uno,
+# 9 lecturas por rótulo y preferencia por números que existen en los listados del área). B manda cuando coinciden.
+import json,os,re
+from rotulos import find
+A=json.load(open('tags_pagina.json'));d=json.load(open('data.json'))
+nums={}
+for m in d['b']: nums.setdefault(m['pres'],set()).add(m['no'])
+out={}
+for f in sorted(os.listdir('planos')):
+    k=f[:-4];pres=k[:8]
+    b=find(f,nums.get(pres,set()))
+    out[k]=[dict(t) for t in A.get(k,[])]+[{'no':t['no'],'x':t['x'],'y':t['y'],'w':t['w'],'h':t['h'],'conf':200} for t in b]
+json.dump(out,open('tags.json','w'))
+print('ok',sum(len(v) for v in out.values()))
+
+# Paso C — búsqueda dirigida: los números del listado que no salieron en ningún plano del área se buscan
+# alrededor de los rótulos ya leídos (rótulos pegados o encimados, como "[18][14]").
+import cv2,subprocess
+def ocr_txt(img):
+    cv2.imwrite('/tmp/c_c.png',img)
+    return subprocess.run(['tesseract','/tmp/c_c.png','-','--psm','7','-c','tessedit_char_whitelist=[]0123456789'],capture_output=True,text=True).stdout.strip()
+for pres in sorted(nums):
+    keys=[k for k in out if k.startswith(pres) and 'PLANTA' not in k]
+    found={t['no'] for k in keys for t in out[k]}
+    falt={m['no'] for m in d['b'] if m['pres']==pres and not m['cod1'].startswith('ZOC')}-found
+    if not falt: continue
+    for k in keys:
+        g=cv2.imread('planos/'+k+'.jpg',0)
+        for t in list(out[k]):
+            x0,x1=max(0,t['x']-45),t['x']+t['w']+45;y0,y1=max(0,t['y']-4),t['y']+t['h']+4
+            crop=g[y0:y1,x0:x1]
+            for fx,th in ((4,170),(3,150),(5,200)):
+                big=cv2.threshold(cv2.resize(crop,None,fx=fx,fy=fx,interpolation=cv2.INTER_CUBIC),th,255,cv2.THRESH_BINARY)[1]
+                txt=ocr_txt(cv2.copyMakeBorder(big,20,20,20,20,cv2.BORDER_CONSTANT,value=255))
+                for mm in re.finditer(r'\d{1,3}',txt):
+                    v=str(int(mm.group()))
+                    if v in falt:
+                        pos=mm.start()/max(1,len(txt))
+                        nx=int(x0+pos*(x1-x0))
+                        out[k].append({'no':v,'x':nx,'y':t['y'],'w':t['w'],'h':t['h'],'conf':150})
+                        falt.discard(v);print('dirigida',k,v,txt)
+                if not falt: break
+            if not falt: break
+        if not falt: break
+json.dump(out,open('tags.json','w'))
+
+# Paso D — correcciones revisadas a mano (se guardan por plano y se aplican en cada reconstrucción)
+if os.path.exists('correcciones.json'):
+    for k,lst in json.load(open('correcciones.json')).items():
+        for t in lst: out.setdefault(k,[]).append({'no':t['no'],'x':t['x'],'y':t['y'],'w':t['w'],'h':t['h'],'conf':300})
+json.dump(out,open('tags.json','w'))
