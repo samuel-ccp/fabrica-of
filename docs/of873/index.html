@@ -354,7 +354,7 @@ $area.onchange=()=>{const h=(location.hash||'').slice(1);setArea($area.value);
   if(h.startsWith('t-')){location.hash='revisar';return}
   location.hash=first?first.id:'modulos'};
 window.addEventListener('hashchange',route);
-fetch('data.json?v=202612071316',{cache:'no-cache'}).then(r=>r.json()).then(j=>{D=j;
+fetch('data.json?v=202612071337',{cache:'no-cache'}).then(r=>r.json()).then(j=>{D=j;
   if(D.version){const $m=document.getElementById('meta');$m.innerHTML=$m.textContent+` · <b>Actualizada ${esc(D.version.fecha)}</b> (versión ${esc(D.version.n)})`}
   $area.innerHTML=D.areas.map(a=>`<option value="${short(a.pres)}">${esc(a.nombre)} · ${esc(a.pres)}</option>`).join('');
   let k=null;try{k=localStorage.getItem('fabarea')}catch(e){}setArea(k);initShare();route()})

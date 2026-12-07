@@ -1,28 +1,6 @@
 {
  "ofs": [
   {
-   "of": "867",
-   "obra": "BAYAMON - EXHIBIDOR",
-   "carpeta": "of867",
-   "areas": 1,
-   "modulos": 3,
-   "alertas": 0,
-   "version": 1,
-   "fecha": "07/12/26 01:13 p.m.",
-   "ts": 1796663618224
-  },
-  {
-   "of": "868",
-   "obra": "REPISAS CLOSET CASA BEGONIA",
-   "carpeta": "of868",
-   "areas": 1,
-   "modulos": 2,
-   "alertas": 0,
-   "version": 1,
-   "fecha": "07/12/26 01:13 p.m.",
-   "ts": 1796663618288
-  },
-  {
    "of": "873",
    "obra": "ZITRO - WELLBEE",
    "carpeta": "of873",
@@ -39,7 +17,52 @@
    "version": 1,
    "fecha": "07/12/26 01:03 p.m.",
    "ts": 1796663036700
+  },
+  {
+   "of": "867",
+   "obra": "BAYAMON - EXHIBIDOR",
+   "carpeta": "of867",
+   "areas": 1,
+   "modulos": 3,
+   "alertas": 0,
+   "no_fabricar": [],
+   "version": 1,
+   "fecha": "07/12/26 01:13 p.m.",
+   "ts": 1796663618224
+  },
+  {
+   "of": "868",
+   "obra": "REPISAS CLOSET CASA BEGONIA",
+   "carpeta": "of868",
+   "areas": 1,
+   "modulos": 2,
+   "alertas": 0,
+   "no_fabricar": [],
+   "version": 1,
+   "fecha": "07/12/26 01:13 p.m.",
+   "ts": 1796663618288
+  },
+  {
+   "of": "869",
+   "obra": "STUDIO 323 - CASABEGONIA",
+   "carpeta": "of869",
+   "areas": 11,
+   "modulos": 112,
+   "alertas": 2,
+   "no_fabricar": [
+    "12",
+    "13",
+    "25",
+    "26",
+    "36",
+    "37",
+    "38",
+    "39"
+   ],
+   "version": 1,
+   "fecha": "07/12/26 01:37 p.m.",
+   "ts": 1796665059517
   }
  ],
- "actualizado": "07/12/26 01:16 p.m."
+ "actualizado": "07/12/26 01:37 p.m."
 }

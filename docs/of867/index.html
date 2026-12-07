@@ -195,7 +195,7 @@ function planView(a,p){
   const tags=[...new Set(p.hs.map(h=>h.no))];
   const chips=(isPlanta?others.map(q=>`<a class="chip" href="#${q.id}"><b>${esc(q.t)}</b><small>${[...new Set(q.hs.map(h=>h.no))].join(' · ')||'ver plano'}</small></a>`).join('')
     :tags.map(t=>{const m=byId(short(a.pres)+'-'+t);return m?`<a class="chip" href="#m-${m.id}"><b>${esc(t)}</b><small>${esc(m.nombre.toLowerCase().slice(0,38))}</small>${dots(m)}</a>`
-      :`<a class="chip" href="#t-${short(a.pres)}-${esc(t)}"><b>${esc(t)}</b><small>no está en los listados</small><span class="dot dA"></span></a>`}).join(''))
+      :`<a class="chip" href="#t-${short(a.pres)}-${esc(t)}"><b>${esc(t)}</b><small>NO FABRICAR · falta en listados</small><span class="dot dA"></span></a>`}).join(''))
     +D.modulos.filter(m=>m.pres===a.pres&&!m.cod.startsWith('ZOC')&&!a.planos.some(q=>q.hs.some(h=>h.no===m.no)))
       .sort((x,y)=>(parseInt(x.no,10)||0)-(parseInt(y.no,10)||0))
       .map(m=>`<a class="chip" href="#m-${m.id}"><b>${esc(m.no)}</b><small>${esc(m.nombre.toLowerCase().slice(0,30))} · sin número en el plano</small></a>`).join('')
@@ -256,7 +256,7 @@ function unkView(k,no){
   const a=areaOf(k);
   $app.innerHTML=`<div class="bar"><a class="btn" href="#${lastPlan||(a.planos[0]?a.planos[0].id:'modulos')}" style="display:inline-flex;align-items:center;text-decoration:none">${a.planos.length?'← Volver al plano':'← Volver a módulos'}</a></div>
   <div class="mhead"><div class="mno">${esc(no)}</div><div><h2>Este número no está en los listados</h2><p>${esc(a.nombre)} · aparece en los planos, pero ni el despiece ni el ensamble lo traen.</p></div></div>
-  <div class="alert A"><span class="dot dA"></span><div><b>Confirmar antes de cortar.</b> Puede ser una pieza repetida agrupada bajo otro número con cantidad 2, o puede faltar en los listados.</div></div>
+  <div class="alert A"><span class="dot dA"></span><div><b>NO FABRICAR este mueble todavía.</b> Diseño ya recibió el aviso automático. Puede ser una pieza repetida agrupada bajo otro número, o puede faltar en los listados; hasta que diseño suba la versión corregida, este mueble no tiene despiece ni herrajes.</div></div>
   <div class="chips"><a class="chip" href="#modulos"><b>Ver módulos</b><small>de ${esc(a.nombre.toLowerCase())}</small></a></div>`;
 }
 function listView(){
@@ -354,7 +354,7 @@ $area.onchange=()=>{const h=(location.hash||'').slice(1);setArea($area.value);
   if(h.startsWith('t-')){location.hash='revisar';return}
   location.hash=first?first.id:'modulos'};
 window.addEventListener('hashchange',route);
-fetch('data.json?v=202612071314',{cache:'no-cache'}).then(r=>r.json()).then(j=>{D=j;
+fetch('data.json?v=202612071337',{cache:'no-cache'}).then(r=>r.json()).then(j=>{D=j;
   if(D.version){const $m=document.getElementById('meta');$m.innerHTML=$m.textContent+` · <b>Actualizada ${esc(D.version.fecha)}</b> (versión ${esc(D.version.n)})`}
   $area.innerHTML=D.areas.map(a=>`<option value="${short(a.pres)}">${esc(a.nombre)} · ${esc(a.pres)}</option>`).join('');
   let k=null;try{k=localStorage.getItem('fabarea')}catch(e){}setArea(k);initShare();route()})

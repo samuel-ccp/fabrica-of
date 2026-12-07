@@ -44,6 +44,32 @@ for pres in sorted(nums):
         if not falt: break
 json.dump(out,open('tags.json','w'))
 
+# Paso C2 — rótulos pegados leídos como uno solo (CCP, dic-2026). Caso real OF869 Armario Zapatero:
+# "[18][14]" se leyó como "194". Si un rótulo que NO está en el listado mide como dos rótulos, se parte
+# en dos mitades y cada mitad se lee por separado; lo que coincida con números que faltan se agrega.
+for pres in sorted(nums):
+    keys=[k for k in out if k.startswith(pres) and 'PLANTA' not in k]
+    found={t['no'] for k in keys for t in out[k]}
+    falt={m['no'] for m in d['b'] if m['pres']==pres and not m['cod1'].startswith('ZOC')}-found
+    if not falt: continue
+    for k in keys:
+        g=cv2.imread('planos/'+k+'.jpg',0)
+        for t in list(out[k]):
+            if t['no'] in nums[pres] or t['w']<60: continue
+            # Los corchetes de los dos rótulos se montan y forman un "▯" en el medio: se prueba cortar en varios
+            # puntos y leer solo dígitos a cada lado; se acepta lo que sea un número del listado que falta.
+            for cut in range(t['x']+16,t['x']+t['w']-12,2):
+                for x0,x1 in ((t['x']-4,cut),(cut,t['x']+t['w']+4)):
+                    crop=g[max(0,t['y']-4):t['y']+t['h']+4,max(0,x0):x1]
+                    big=cv2.threshold(cv2.resize(crop,None,fx=4,fy=4,interpolation=cv2.INTER_CUBIC),170,255,cv2.THRESH_BINARY)[1]
+                    cv2.imwrite('/tmp/c_c.png',cv2.copyMakeBorder(big,20,20,20,20,cv2.BORDER_CONSTANT,value=255))
+                    txt=subprocess.run(['tesseract','/tmp/c_c.png','-','--psm','7','-c','tessedit_char_whitelist=0123456789'],capture_output=True,text=True).stdout.strip()
+                    if txt.isdigit() and str(int(txt)) in falt:
+                        hit=str(int(txt))
+                        out[k].append({'no':hit,'x':max(0,x0),'y':t['y'],'w':x1-x0,'h':t['h'],'conf':150})
+                        falt.discard(hit);print('partido',k,t['no'],'->',hit)
+json.dump(out,open('tags.json','w'))
+
 # Paso D — correcciones revisadas a mano (se guardan por plano y se aplican en cada reconstrucción)
 if os.path.exists('correcciones.json'):
     for k,lst in json.load(open('correcciones.json')).items():

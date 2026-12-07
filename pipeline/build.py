@@ -194,7 +194,10 @@ for a in AREAS.values():
         clusters = []
         for t in sorted(raw, key=lambda t: -t['conf']):
             cx, cy = t['x'] + t['w'] / 2, t['y'] + t['h'] / 2
-            hit = next((c for c in clusters if abs(c['cx'] - cx) < 35 and abs(c['cy'] - cy) < 25), None)
+            # Dos números distintos que existen en el listado son dos rótulos reales aunque estén pegados
+            # (OF869 Armario Zapatero: [18][14]); no se juntan.
+            hit = next((c for c in clusters if abs(c['cx'] - cx) < 35 and abs(c['cy'] - cy) < 25
+                        and not (c['t']['no'] != t['no'] and c['t']['no'] in nums and t['no'] in nums)), None)
             if hit:
                 if hit['t']['no'] not in nums and t['no'] in nums: hit['t'] = t
                 continue
